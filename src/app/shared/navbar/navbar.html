@@ -1,0 +1,27 @@
+<nav>
+
+  <a routerLink="/">Home</a> |
+
+  <a routerLink="/dashboard">Dashboard</a>
+
+  <span style="float:right">
+
+    @if(auth.authenticated()) {
+
+      Welcome {{ auth.username() }}
+
+      <button (click)="auth.logout()">
+        Logout
+      </button>
+
+    } @else {
+
+      <button (click)="auth.login()">
+        Login
+      </button>
+
+    }
+
+  </span>
+
+</nav>
